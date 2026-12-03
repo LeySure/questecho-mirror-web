@@ -1,0 +1,7 @@
+# pages.dev 直访入口：语音 302 跳转到主域（由主域 Worker → R2 直出）。
+# 说明：Pages 的 200 代理（rewrite）只支持站内相对路径，不能代理外部域名（官方文档），
+# 故用 302 跳转，保证 pages.dev 入口音频同样可用（主入口 dpdns.org 不走这里）。
+# /audio/* 由 Pages Functions（functions/audio/[[path]].js）直出，不再 302 到被封域名
+
+# 英文站已下线（2026-12-03），旧链接统一回中文首页，避免 404
+/en/*  /  302

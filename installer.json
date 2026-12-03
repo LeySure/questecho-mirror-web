@@ -1,0 +1,31 @@
+{
+  "version": "1.5.4",
+  "publishedAt": "2026-12-03T07:30:00Z",
+  "size": 102761086,
+  "sha512": "p3b8l9Pt6qIPykRUAnuRFs5qLSt3fFWdaDq8Zuz80qW6Cr6ZUvhct5Y08FmzJja2ejMrm4pyIaoiF3I+AXDIbA==",
+  "url": "https://gitcode.com/leysure/QuestEcho-Forever/releases/download/installer-1.5.4/QuestEcho-Installer-Setup-1.5.4.exe",
+  "page": "https://questecho.pages.dev/addons#installer",
+  "notes": "安装器 1.5.4：Windows / macOS / Linux 三个平台均已发布，启动时从 GitCode 拉取最新清单（插件 5.1.2 / 普通话 2026.12.01 / 英文 2026.12.01，无限服补充 2026.11.30 / 日语 2026.11.24 / 东北话 2026.11.24c / 河南话 2026.12.03）。",
+  "platforms": {
+    "win32-x64": {
+      "url": "https://gitcode.com/leysure/QuestEcho-Forever/releases/download/installer-1.5.4/QuestEcho-Installer-Setup-1.5.4.exe",
+      "size": 102761086,
+      "sha512": "p3b8l9Pt6qIPykRUAnuRFs5qLSt3fFWdaDq8Zuz80qW6Cr6ZUvhct5Y08FmzJja2ejMrm4pyIaoiF3I+AXDIbA=="
+    },
+    "darwin-arm64": {
+      "url": "https://gitcode.com/leysure/QuestEcho-Forever/releases/download/installer-1.5.4/QuestEcho-Installer-1.5.4-mac-arm64.dmg",
+      "size": 112836868,
+      "sha512": "mqVZn3QwPv/lgNmbcxjg+QOZaHcULgy2x1w8IJXDkPOrklBDAXt+gNJ3B+tWiErwCdHpZ/zwgwgeDEuA6vYy2Q=="
+    },
+    "darwin-x64": {
+      "url": "https://gitcode.com/leysure/QuestEcho-Forever/releases/download/installer-1.5.4/QuestEcho-Installer-1.5.4-mac-x64.dmg",
+      "size": 118370120,
+      "sha512": "YbIC/urI/GR5fi75LZ6dgRxXtMbyn0SMdzeoUhX5w36fhnxZbktY83s2g/NZ2KuCwtjC5lzDOk2Pu/fvMs/bVw=="
+    },
+    "linux-x64": {
+      "url": "https://gitcode.com/leysure/QuestEcho-Forever/releases/download/installer-1.5.4/QuestEcho-Installer-1.5.4-linux.AppImage",
+      "size": 115927484,
+      "sha512": "e5kVt4wx9g7DNBnYXYYD12JWlvhIMqMmD+fAf7Uzzw8LxRtaRex0MB3HAz/rzov0iLIKx71qnq4AolSoFmmZMA=="
+    }
+  }
+}

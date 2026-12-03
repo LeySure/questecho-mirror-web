@@ -1,0 +1,19 @@
+{
+  "name": "QuestEcho 台词库 — 让 NPC 说中国话",
+  "short_name": "QuestEcho",
+  "description": "魔兽世界任务语音插件 QuestEcho 的中文台词众包站：浏览、提交台词，试听中文配音。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#070a16",
+  "theme_color": "#070a16",
+  "categories": ["games", "utilities"],
+  "icons": [
+    { "src": "assets/logo-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/logo-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" }
+  ]
+}

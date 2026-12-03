@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuestEcho — 让艾泽拉斯的每个 NPC 说中国话</title>
+<meta name="description" content="QuestEcho 是魔兽世界任务语音插件。把你读到的任务与 NPC 对话交上来，它们会被配上中文语音，用 NPC 自己的声音念出来。">
+<link rel="icon" href="assets/favicon.ico?v=20261119p">
+<link rel="apple-touch-icon" href="assets/logo-192.png?v=20261119p">
+<link rel="stylesheet" href="style.css?v=20261201c">
+<link rel="preload" as="image" href="assets/logo.webp?v=20261119p" type="image/webp">
+<script src="config.js?v=20261203b"></script>
+<script src="header.js?v=20261120i"></script>
+<script src="era-dedupe.js?v=20261119p" defer></script>
+<script>if(!window.QE_DATA_BUILD)window.QE_DATA_BUILD = "20261203b";</script>
+<script src="app.20261201b.js?v=20261201c" defer></script>
+<link rel="manifest" href="manifest.json?v=20261119p">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QuestEcho">
+<meta property="og:title" content="QuestEcho — 让艾泽拉斯的每个 NPC 说中国话">
+<meta property="og:description" content="QuestEcho 是魔兽世界任务语音插件。把你读到的任务与 NPC 对话交上来，它们会被配上中文语音，用 NPC 自己的声音念出来。">
+<meta property="og:url" content="https://questecho.pages.dev/">
+<meta property="og:image" content="https://questecho.pages.dev/assets/og-cover.jpg?v=20261119p">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="QuestEcho — 让艾泽拉斯的每个 NPC 说中国话">
+<meta name="twitter:description" content="QuestEcho 是魔兽世界任务语音插件。把你读到的任务与 NPC 对话交上来，它们会被配上中文语音，用 NPC 自己的声音念出来。">
+<meta name="twitter:image" content="https://questecho.pages.dev/assets/og-cover.jpg?v=20261119p">
+<link rel="canonical" href="https://questecho.pages.dev/">
+<meta name="theme-color" content="#070a16">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "QuestEcho",
+  "operatingSystem": "Windows",
+  "applicationCategory": "GameApplication",
+  "softwareVersion": "5.0.16",
+  "description": "魔兽世界任务语音插件，把任务与 NPC 对话配上中文语音。",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
+  "url": "https://questecho.pages.dev/",
+  "downloadUrl": "https://questecho.pages.dev/addons.html",
+  "sameAs": "https://gitcode.com/leysure/QuestEcho-Forever"
+}
+</script>
+<style>
+/* ===== 语言学习模块 ===== */
+.lq-section { padding-top: 8px; }
+.lq-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr);
+  gap: 24px;
+  align-items: end;
+  margin: 0 0 22px;
+}
+.lq-eyebrow {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: var(--arcane);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+.lq-title {
+  margin: 0 0 10px;
+  font-size: 24px;
+  line-height: 1.35;
+  color: var(--gold);
+}
+.lq-title::before { display: none; }
+.lq-intro { margin: 0; max-width: 700px; color: var(--dim); font-size: 14.5px; line-height: 1.8; }
+.lq-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.lq-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(12, 18, 38, .62);
+  color: var(--dim);
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+.lq-chip b { color: var(--gold); font-weight: 600; }
+.lq-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 18px;
+}
+.lq-step {
+  position: relative;
+  padding: 16px 18px 15px;
+  overflow: hidden;
+}
+.lq-step::after {
+  content: "";
+  position: absolute;
+  right: -18px;
+  top: -22px;
+  width: 72px;
+  height: 72px;
+  border: 1px solid rgba(94, 201, 255, .16);
+  transform: rotate(45deg);
+}
+.lq-step .n {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-bottom: 9px;
+  border: 1px solid rgba(233, 195, 122, .42);
+  border-radius: 50%;
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 700;
+}
+.lq-step h3 { margin: 0 0 5px; font-size: 14.5px; color: var(--text); }
+.lq-step p { margin: 0; color: var(--dim); font-size: 13px; line-height: 1.7; }
+.lq-demos {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr);
+  gap: 16px;
+  margin: 0 0 16px;
+}
+.lq-demo { min-width: 0; }
+.lq-demo-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  color: var(--gold);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: .5px;
+}
+.lq-demo-label::before {
+  content: "";
+  width: 18px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold-2), transparent);
+}
+.lq-shot {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(122, 158, 255, .22);
+  border-radius: 13px;
+  background: #071022;
+  box-shadow: 0 18px 42px -24px rgba(0, 0, 0, .95), inset 0 1px rgba(255, 255, 255, .04);
+}
+.lq-shot-settings { padding: 10px; }
+.lq-win {
+  border: 1px solid rgba(233, 195, 122, .30);
+  border-radius: 9px;
+  background:
+    linear-gradient(180deg, rgba(29, 40, 76, .96), rgba(9, 14, 31, .98)),
+    radial-gradient(420px 180px at 85% 0, rgba(94, 201, 255, .14), transparent 64%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .03);
+  font-family: "Trebuchet MS", "Microsoft YaHei", sans-serif;
+}
+.lq-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 31px;
+  padding: 0 12px;
+  border-bottom: 1px solid rgba(233, 195, 122, .20);
+  background: linear-gradient(180deg, rgba(7, 11, 24, .84), rgba(7, 11, 24, .40));
+}
+.lq-bar-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold-2); box-shadow: 0 0 8px rgba(233, 195, 122, .6); }
+.lq-bar-title { color: #d9dfef; font-size: 12.5px; letter-spacing: .4px; }
+.lq-bar-x { margin-left: auto; color: #8a96b3; font-size: 15px; line-height: 1; }
+.lq-win-body { padding: 12px 14px 14px; }
+.lq-tabs { display: flex; gap: 14px; border-bottom: 1px solid rgba(122, 158, 255, .15); padding-bottom: 7px; }
+.lq-tab { color: #7d8bad; font-size: 12px; }
+.lq-tab.on { color: var(--gold); border-bottom: 1px solid var(--gold-2); padding-bottom: 7px; margin-bottom: -8px; }
+.lq-set-title { display: flex; align-items: center; gap: 8px; margin: 15px 0 4px; color: #eef2ff; font-size: 14.5px; font-weight: 700; }
+.lq-switch { position: relative; width: 26px; height: 14px; border-radius: 8px; background: linear-gradient(180deg, #83d59d, #4aa66b); box-shadow: 0 0 10px rgba(99, 201, 138, .35); }
+.lq-switch::after { content: ""; position: absolute; top: 2px; right: 2px; width: 10px; height: 10px; border-radius: 50%; background: #f4fff7; }
+.lq-set-desc { margin: 0 0 12px; color: #8d9ab7; font-size: 11.5px; line-height: 1.6; }
+.lq-field { display: grid; grid-template-columns: 1fr; gap: 4px; margin-top: 9px; }
+.lq-field span { color: #b8c2d8; font-size: 11.5px; }
+.lq-select {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 29px;
+  padding: 4px 8px;
+  border: 1px solid rgba(122, 158, 255, .26);
+  border-radius: 5px;
+  background: rgba(7, 12, 26, .72);
+  color: #e1e8f8;
+  font-size: 12.5px;
+}
+.lq-select i { color: #8e9bb8; font-style: normal; font-size: 12px; }
+.lq-hint {
+  margin-top: 10px;
+  padding: 7px 8px;
+  border-left: 2px solid rgba(233, 195, 122, .55);
+  background: rgba(233, 195, 122, .06);
+  color: #b2a384;
+  font-size: 10.5px;
+  line-height: 1.5;
+}
+.lq-shot-scene { min-height: 342px; background: linear-gradient(180deg, #0a1830, #050914 58%, #03050c); }
+.lq-scene-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(4, 9, 18, .22), rgba(4, 7, 15, .82) 72%, rgba(3, 5, 12, .96)),
+    radial-gradient(420px 230px at 23% 18%, rgba(94, 201, 255, .18), transparent 66%),
+    url("assets/bg-academy-1280.webp") center 42% / cover no-repeat;
+  filter: saturate(.82);
+  opacity: .9;
+}
+.lq-scene-rune {
+  position: absolute;
+  left: 50%;
+  top: 18%;
+  width: 210px;
+  height: 210px;
+  border: 1px solid rgba(94, 201, 255, .13);
+  border-radius: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 0 60px rgba(94, 201, 255, .08), inset 0 0 40px rgba(94, 201, 255, .06);
+}
+.lq-scene-tag {
+  position: absolute;
+  top: 13px;
+  left: 14px;
+  z-index: 2;
+  color: #9fc8e8;
+  font-size: 10.5px;
+  letter-spacing: .4px;
+}
+.lq-caption {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 2;
+  padding: 10px 12px 12px;
+  border: 1px solid rgba(233, 195, 122, .38);
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(7, 11, 22, .90), rgba(4, 7, 15, .97));
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .7), inset 0 0 22px rgba(94, 201, 255, .05);
+}
+.lq-cap-head { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; }
+.lq-portrait {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 27px;
+  height: 27px;
+  border: 1px solid var(--gold-2);
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, #527aa0, #16243d 68%);
+  color: #e8f3ff;
+  font-size: 11px;
+  font-weight: 700;
+}
+.lq-npc { min-width: 0; line-height: 1.3; }
+.lq-npc b { display: block; color: #f0e3c8; font-size: 11px; font-weight: 600; }
+.lq-npc small { display: block; color: #7786a6; font-size: 9px; }
+.lq-loop {
+  margin-left: auto;
+  padding: 2px 7px;
+  border: 1px solid rgba(233, 195, 122, .30);
+  border-radius: 999px;
+  color: var(--gold);
+  font-size: 9.5px;
+}
+.lq-line { margin: 6px 0 0; color: #e8edfb; font-size: 13.5px; line-height: 1.55; }
+.lq-line.en { color: #b9d9ff; font-size: 13px; }
+.lq-lang { display: inline-block; margin-right: 6px; padding: 1px 5px; border: 1px solid rgba(122, 158, 255, .22); border-radius: 3px; color: #8292b5; font-size: 9px; vertical-align: 1px; }
+.lq-word { color: var(--gold); border-bottom: 1px solid rgba(233, 195, 122, .65); }
+.lq-card {
+  position: absolute;
+  right: 10px;
+  top: 42px;
+  z-index: 3;
+  width: 212px;
+  padding: 10px 11px;
+  border: 1px solid rgba(233, 195, 122, .45);
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(25, 32, 52, .98), rgba(9, 13, 25, .98));
+  box-shadow: 0 18px 30px rgba(0, 0, 0, .65);
+}
+.lq-card-top { display: flex; align-items: baseline; gap: 6px; }
+.lq-card-word { color: var(--gold); font-size: 17px; font-weight: 700; }
+.lq-phon { color: #8b98b8; font-size: 9px; }
+.lq-close { margin-left: auto; color: #7e8aa5; font-size: 13px; }
+.lq-def { margin-top: 6px; color: #e6ecfb; font-size: 11.5px; line-height: 1.5; }
+.lq-ex { margin-top: 7px; padding-top: 6px; border-top: 1px solid rgba(122, 158, 255, .14); color: #9ec6ec; font-size: 10.5px; line-height: 1.5; }
+.lq-ex-zh { margin-top: 2px; color: #8592ad; font-size: 10.5px; line-height: 1.5; }
+.lq-card-foot { margin-top: 8px; color: #6f7b97; font-size: 8.5px; line-height: 1.4; }
+.lq-cap { margin: 8px 2px 0; color: #7f8cab; font-size: 11.5px; line-height: 1.6; }
+.lq-cap em { color: #a9b7d4; font-style: normal; }
+.lq-notes {
+  display: grid;
+  grid-template-columns: 1.25fr .95fr .8fr;
+  gap: 12px;
+  margin-top: 4px;
+}
+.lq-note { padding: 16px 17px; }
+.lq-note h3 { margin: 0 0 8px; color: var(--gold); font-size: 13.5px; }
+.lq-note p, .lq-note li { color: var(--dim); font-size: 12.5px; line-height: 1.75; }
+.lq-note ul { margin: 0; padding-left: 17px; }
+.lq-note li { margin: 0 0 4px; }
+.lq-note li:last-child { margin-bottom: 0; }
+.lq-note b { color: #dce5f7; font-weight: 600; }
+.lq-cta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 16px; }
+.lq-cta .btn { padding: 9px 18px; font-size: 13.5px; }
+.lq-cta-note { color: #7e8cab; font-size: 12px; }
+.lq-code {
+  padding: 1px 6px;
+  border: 1px solid rgba(122, 158, 255, .22);
+  border-radius: 4px;
+  background: rgba(5, 9, 18, .7);
+  color: #b9d9ff;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 12px;
+}
+@media (max-width: 900px) {
+  .lq-head, .lq-demos { grid-template-columns: 1fr; }
+  .lq-chips { justify-content: flex-start; }
+  .lq-steps { grid-template-columns: 1fr; }
+  .lq-notes { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 620px) {
+  .lq-title { font-size: 21px; }
+  .lq-notes { grid-template-columns: 1fr; }
+  .lq-shot-scene { min-height: 310px; }
+  .lq-card { width: 166px; right: 8px; top: 36px; padding: 8px 9px; }
+  .lq-card-foot { display: none; }
+}
+
+</style>
+</head>
+<body data-qe-build="20261130b">
+<a class="skip" href="#main">跳到主内容</a>
+<script>renderHeader("index")</script>
+<main id="main">
+
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <span class="eyebrow">魔兽世界 · 任务语音 · 众包台词</span>
+      <h1>让艾泽拉斯的每个 NPC<br>说中国话</h1>
+      <p class="lede">
+        QuestEcho 会给接任务、交任务、问进度、NPC 闲聊都配上语音。中文台词库提供普通话和方言（粤语、四川话、东北话、河南话），英文语音请到英文站。
+        装上插件进游戏就能听；不进游戏也可以直接在下方「艾泽拉斯宝典」里试听。
+      </p>
+      <div class="acts">
+        <a class="btn" href="addons.html">下载插件</a>
+        <a class="btn ghost" href="browse.html">看看台词库</a>
+      </div>
+    </div>
+    <div class="medallion">
+      <div class="glow"></div>
+      <div class="halo"></div>
+      <div class="halo h2"></div>
+      <picture>
+        <source srcset="assets/logo.webp?v=20261119p" type="image/webp">
+        <img src="assets/logo.png?v=20261119p" alt="QuestEcho 徽记：奥术符文圆盘" width="232" height="232">
+      </picture>
+    </div>
+  </div>
+</div>
+
+<div class="wrap"><div class="divider"><i></i></div></div>
+
+<div class="wrap" id="codex">
+  <section>
+    <div class="codex">
+      <div class="cx-head">
+        <div class="cx-head-main">
+          <h2 class="cx-title">艾泽拉斯宝典</h2>
+          <p class="cx-desc">和插件里一样的宝典：任务、副本、地区、读物随便翻，点一条听一条。
+          语音只提供普通话和方言；方言只覆盖 60 年代内容，没有对应语音的行会回落普通话。</p>
+        </div>
+        <div class="cx-langs" id="cxLangs" role="tablist" aria-label="语音语言"></div>
+      </div>
+      <div class="cx-body">
+        <div class="cx-left">
+          <div class="cx-tabs" id="cxTabs" role="tablist" aria-label="宝典页签"></div>
+          <div class="cx-search">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.6"></circle><line x1="10.4" y1="10.4" x2="14.4" y2="14.4"></line></svg>
+            <input id="cxSearch" type="search" placeholder="搜索任务 / 副本首领 / 地区 / 读物" autocomplete="off" aria-label="搜索宝典">
+          </div>
+          <div class="cx-tree" id="cxTree" aria-label="宝典目录"><p class="muted">载入中…</p></div>
+        </div>
+        <div class="cx-right" id="cxRight">
+          <p class="muted">从左边选一条，这里显示它的正文。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="wrap" id="language">
+  <section class="lq-section">
+    <div class="lq-head">
+      <div>
+        <span class="lq-eyebrow">LANGUAGE LEARNING · 语言学习</span>
+        <h2 class="lq-title">用艾泽拉斯学外语</h2>
+        <p class="lq-intro">同一句台词先听母语，再听目标语言；字幕跟着每一遍走。装两个语音包，在设置里打开语言学习模式就能用。</p>
+      </div>
+      <div class="lq-chips" aria-label="语言学习要点">
+        <span class="lq-chip"><b>2</b> 个语音包</span>
+        <span class="lq-chip"><b>2</b> 遍播放</span>
+      </div>
+    </div>
+    <div class="lq-steps">
+      <div class="panel lq-step"><span class="n">01</span><h3>装好两个语音包</h3><p>一个母语包，一个目标语言包。</p></div>
+      <div class="panel lq-step"><span class="n">02</span><h3>打开学习模式</h3><p>设置里勾选「语言学习模式」，选母语和目标语言。</p></div>
+      <div class="panel lq-step"><span class="n">03</span><h3>边玩边听</h3><p>任务自动播两遍；暂停可点词，循环可跟读。</p></div>
+    </div>
+    <div class="lq-cta">
+      <a class="btn" href="addons.html">去装语音包</a>
+      <span class="lq-cta-note">中文包 + English 包都装好后，设置里才会出现第二个语言选项。</span>
+    </div>
+  </section>
+</div>
+
+<div class="wrap">
+  <section>
+    <h2>台词库概况</h2>
+    <p class="sub">随官网数据版本更新，数字由官网台词库与玩家投稿汇总而来。<a href="browse.html">进入台词库 →</a></p>
+    <div class="stats" id="stats">
+      <div class="stat"><div class="n">—</div><div class="l">载入中</div></div>
+    </div>
+  </section>
+</div>
+
+<div class="wrap">
+  <section>
+    <h2>语音支持情况</h2>
+    <p class="sub">随插件一起发布，装好后在插件设置里切换。下面按状态列出已支持、筹备中和转换中的语音。</p>
+    <div class="voice-cover" id="voiceCover">
+      <div class="vc"><div class="vc-head"><span class="muted">载入中…</span></div></div>
+    </div>
+  </section>
+</div>
+
+</main>
+<script>renderFooter()</script>
+
+<script>
+// 台词库概况 + 语音版本共用一次 fetchStats()：口径与台词库全量一致，也不多拉一遍数据。
+// 两个区块都在首屏之外，由各自的 IntersectionObserver 触发；先到者拉数据，后到者直接复用。
+var _qeStatsPromise = null;
+function getStats() {
+  if (!_qeStatsPromise) _qeStatsPromise = fetchStats();
+  return _qeStatsPromise;
+}
+function fmtN(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+function escH(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+  return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+
+async function loadStats() {
+  var box = document.getElementById("stats");
+  if (!box) return;
+  var s;
+  try { s = await getStats(); } catch (e) {
+    box.innerHTML = '<div class="stat"><div class="n">—</div><div class="l">暂时读不到数据</div></div>';
+    return;
+  }
+  // stats.json 少一两个字段时不要让整块渲染抛错，否则统计区永远停在「载入中…」。
+  s.byKind = Array.isArray(s.byKind) ? s.byKind : [];
+  s.dialects = Array.isArray(s.dialects) ? s.dialects : [];
+  box.innerHTML =
+    '<div class="stat"><div class="n">' + s.total + '</div><div class="l">台词总数</div></div>' +
+    '<div class="stat"><div class="n">' + s.era60 + '</div><div class="l">60 年代（方言适用范围）</div></div>' +
+    '<div class="stat"><div class="n">' + (s.byKind.filter(function (k) { return k.id === "gossip"; })[0] || { n: 0 }).n + '</div><div class="l">NPC 对话</div></div>' +
+    '<div class="stat"><div class="n">' + (s.byKind.filter(function (k) { return k.id === "region"; })[0] || { n: 0 }).n + '</div><div class="l">地区台词</div></div>' +
+    '<div class="stat"><div class="n">' + (s.dialects[0] ? s.dialects[0].n : 0) + '</div><div class="l">普通话已配音</div></div>';
+}
+
+// 语音支持情况：只按状态列出已支持 / 筹备中 / 转换中，不再按客户端版本分列。
+var VC_DIALECT_IDS = { cantonese: 1, sichuan: 1, dongbei: 1, henan: 1 };
+var VC_GROUP_ORDER = { base: 0, dialect: 1, foreign: 2 };
+function vcGroup(id) {
+  if (id === "mandarin") return "base";
+  if (VC_DIALECT_IDS[id]) return "dialect";
+  return "foreign";
+}
+function vcSupported(v) {
+  var c = v.cov || {};
+  return c.era === "on" || c.era === "full" ||
+    c.forever === "on" || c.forever === "full" ||
+    c.tbc === "on" || c.tbc === "full" ||
+    c.wlk === "on" || c.wlk === "full";
+}
+function vcRow(label, names, cls, empty) {
+  var tags = names.length
+    ? '<div class="vc-tags">' + names.map(function (n) {
+        return '<span class="vtag ' + cls + '">' + escH(n) + '</span>';
+      }).join("") + '</div>'
+    : '<span class="vc-empty">' + empty + '</span>';
+  return '<div class="vc-summary-row"><span class="vc-summary-label">' + label + '</span>' + tags + '</div>';
+}
+function renderVoiceCover() {
+  var box = document.getElementById("voiceCover");
+  if (!box) return;
+  var items = (window.QE_VOICE_COVERAGE || []).slice().sort(function (a, b) {
+    return (VC_GROUP_ORDER[vcGroup(a.id)] || 0) - (VC_GROUP_ORDER[vcGroup(b.id)] || 0);
+  });
+  var supported = items.filter(vcSupported).map(function (v) { return v.name; });
+  var planned = [], converting = [];
+  (window.QE_VOICE_PLANNED || []).forEach(function (p) {
+    (p.status === "转换中" ? converting : planned).push(p.name);
+  });
+  box.innerHTML = '<div class="vc-summary">' +
+    vcRow("已支持", supported, "vtag-on", "暂无") +
+    vcRow("筹备中", planned, "", "暂无") +
+    vcRow("转换中", converting, "vtag-doing", "暂无") +
+    '</div>';
+}
+function loadVoiceCover() { renderVoiceCover(); }
+
+// 统计走本地静态语料 + /api 投稿后端，加载完成后即可取数。
+// 但这两块都在首屏之外（宝典面板下面），而取数要额外拉 audio_index(149KB) 与
+// 投稿列表(124KB) —— 首访时和白屏抢带宽不划算。改成"快滚到了再拉"。
+// 不用 requestIdleCallback 兜底：主线程空闲时就触发，等于首屏照样拉，白折腾。
+function bootLazy(id, loader, fallback) {
+  var box = document.getElementById(id);
+  if (!box) return;
+  var started = false;
+  function go() {
+    if (started) return;
+    started = true;
+    // 渲染段抛错时也要给个结果，别把「载入中…」永远留在页面上。
+    loader().catch(function () { box.innerHTML = fallback; });
+  }
+  if (!("IntersectionObserver" in window)) { go(); return; }
+  // 先自查一次矩形：元素已经进视口就直接加载，不等 IO 回调。
+  // 某些环境（内嵌 webview / 自动化窗口）IO 首次回调不可靠，纯等回调会让区块停在「载入中」。
+  function inView(el) {
+    var r = el.getBoundingClientRect();
+    return r.top < window.innerHeight + 200 && r.bottom > -200;
+  }
+  if (inView(box)) { go(); return; }
+  var io = new IntersectionObserver(function (es) {
+    for (var i = 0; i < es.length; i++) if (es[i].isIntersecting) { io.disconnect(); go(); return; }
+  }, { rootMargin: "0px", threshold: 0 });
+  io.observe(box);
+  // 页面本来就很矮、元素永远进不了视口的极端情况也兜一下。
+  if (document.documentElement.scrollHeight <= window.innerHeight + 300) go();
+}
+function bootHome() {
+  bootLazy("stats", loadStats,
+    '<div class="stat"><div class="n">—</div><div class="l">暂时读不到数据</div></div>');
+  bootLazy("voiceCover", loadVoiceCover,
+    '<div class="vc"><div class="vc-head"><span class="muted">暂时读不到数据</span></div></div>');
+}
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", bootHome);
+} else {
+  bootHome();
+}
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

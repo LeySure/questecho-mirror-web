@@ -1,0 +1,155 @@
+# Cloudflare Pages 响应头
+#
+# 为什么要这张表：Pages 默认给所有文件 `Cache-Control: public, max-age=0,
+# must-revalidate`，于是每次进站 20 个请求都要回源验一遍（全 304 也要往返）。
+# 站内静态资源的地址都带 ?v=BUILD（见 style.css / app.js / sw.js），内容一变
+# 地址就变，所以可以放心让它们长缓存；HTML 必须保持每次验鲜，否则玩家看到旧页面。
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=()
+  # 2026-11-05：自定义域由 Worker 反代改绑 Pages 后，安全头不能再靠
+  # cf_worker_body.js 的 applySecurityHeaders 注入，这里补齐（与 Worker 同口径）。
+  Strict-Transport-Security: max-age=31536000
+
+# HTML：每次都要问一遍（配合 app.js 的 data-qe-build 自检）
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/404.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+# 图片/图标/音频：名字带版本串，长缓存
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# 音频：域名改绑 Pages 后，普通话 /audio/ 由 Worker 从 GitHub 两卷读取，方言由 R2 直出；
+# Worker 响应自带缓存头；Pages 这层只用 must-revalidate 兜底——
+# 2026-11-16 踩过：immutable 会把 Pages 的 404（文件不存在）也缓存一年，
+# 之后 R2 补上文件、Worker 恢复后，用户仍被旧 404 毒害。
+/audio/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+# 2026-11-26 普通话补录覆盖音频：文件名唯一，长缓存；Worker 在主索引 miss 时回源这里
+/media/audio/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# 脚本与样式：靠 ?v=BUILD 换地址，同样长缓存
+# ⚠️ 不能用 /*.js 通配再单列 /sw.js —— Pages 对同一响应头是**追加**而不是覆盖，
+#    结果会拼成 "max-age=31536000, immutable, max-age=0, must-revalidate"，
+#    浏览器取前者，sw.js 会被缓存一年，SW 再也更新不了（2026-10-31 踩过）。
+/app.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/app.20261120w.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/app.20261121a.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/app.20261121c.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/app.20261121d.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/app.20261123d.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/en/app.20261120x.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/en/app.20261120y.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/en/app.20261120z.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/en/app.20261121a.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/en/app.20261121c.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/en/app.20261121d.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/en/app.20261123d.js
+  Cache-Control: public, max-age=31536000, immutable
+
+
+
+/config.js
+  # 版本号载体：内容会随发版变，不能按文件名长缓存，否则新版本号会被旧副本压住
+  Cache-Control: public, max-age=300
+
+/header.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/era-dedupe.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/style.css
+  Cache-Control: public, max-age=31536000, immutable
+
+/app.20261121e.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/en/app.20261121e.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/npcs/unknown.svg
+  Cache-Control: public, max-age=31536000, immutable
+
+# 数据文件（.gz 由浏览器 DecompressionStream 现场解压）：地址带 ?v=BUILD。
+# 2026-11-09 从 7 天收紧到 1 小时：安装器「提交台词」用 /data/ 下的分片 +
+# submissions_static.json 做查重快照，7 天缓存会让玩家拿旧库判重、把官网
+# 已收录的台词重复提交。Pages 的头是「追加」语义，没法给单文件单独写 no-cache
+# 压过 /data/* 通配（见上方 /sw.js 的注释），只能整体缩短。官网自身靠 ?v= 破缓存，
+# 不受影响；回源频率是每缓存节点每小时一次，量很小。
+# 预压缩 brotli 分片：文件名就是 .json.br，靠这张表声明 Content-Encoding，
+# 浏览器原生解码（不用 JS 再解一层）。缺了这行，浏览器会把 brotli 字节当 JSON 解析失败。
+/data/*.json.br
+  Content-Encoding: br
+  Content-Type: application/json
+  Cache-Control: public, max-age=3600
+
+/data/*
+  Cache-Control: public, max-age=3600
+
+# 普通话 GitHub 音频索引：Worker 冷启动读取，文件名带日期，可缓存一小时
+/zhcn_full_index_20261124.json
+  Cache-Control: public, max-age=3600
+
+# 清单文件：不长缓存，改图标/名字能立刻生效
+/manifest.json
+  Cache-Control: public, max-age=3600
+
+# 安装器更新清单：每次都要回源，否则玩家看到的"最新版"会迟到一周
+/installer.json
+  Cache-Control: no-cache
+
+# 安装器模块清单（4.0.0 起安装器读这份）：同上，必须 no-cache。
+# 放根路径而不是 /data/ 就是因为 /data/* 有 7 天缓存，而 Pages 的头是追加语义，
+# 单文件写 no-cache 压不过通配规则（见上方 /sw.js 的注释）。
+/qe_installer.json
+  Cache-Control: no-cache
+
+/sw.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+/app.20261130a.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/en/app.20261130a.js
+  Cache-Control: public, max-age=31536000, immutable
+
+
+/app.20261201b.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/en/app.20261201b.js
+  Cache-Control: public, max-age=31536000, immutable
+

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+# 投稿/投票接口是动态 JSON，没有可索引内容，别让爬虫在上面浪费配额。
+Disallow: /api/
+
+Sitemap: https://questecho.dpdns.org/sitemap.xml

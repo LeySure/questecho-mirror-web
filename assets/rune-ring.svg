@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-600 -600 1200 1200" width="1200" height="1200">
+<g fill="none" stroke="#e9c37a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<circle r="560" stroke-width="1.6" opacity=".75"/>
+<circle r="505" stroke-width="1.6" opacity=".75"/>
+<circle r="585" stroke-width="0.8" opacity=".45" stroke-dasharray="3 9"/>
+<circle r="470" stroke-width="1.2" opacity=".55" stroke-dasharray="22 12"/>
+<circle r="200" stroke-width="0.8" opacity=".35"/>
+<g transform="rotate(0.00) translate(0 -532.5) scale(1.42) translate(-12 -12)"><path d="M4 20 L12 4 L20 20 M8 14 H16"/></g>
+<g transform="rotate(8.18) translate(0 -532.5) scale(1.42) translate(-12 -12)"><path d="M5 4 V20 M5 4 L19 12 L5 20"/></g>
+<g transform="rotate(16.36) translate(0 -532.5) scale(1.42) translate(-12 -12)"><path d="M6 4 L18 20 M18 4 L6 20"/></g>
+<g transform="rotate(24.55) translate(0 -532.5) scale(1.42) translate(-12 -12)"><path d="M12 3 V21 M4 8 H20 M7 16 H17"/></g>
+<g transform="rotate(32.73) translate(0 -532.5) scale(1.42) translate(-12 -12)"><path d="M5 20 V9 L12 3 L19 9 V20"/></g>
+<g transform="rotate(40.91) translate(0 -532.5) scale(1.42) translate(-12 -12)"><path d="M5 5 H19 M5 12 H19 M5 19 H19"/></g>
+<g transform="rotate(49.09) translate(0 -532.5) scale(1.42) translate(-12 -12)"><path d="M12 4 V20 M6 9 L12 4 L18 9"/></g>
+<g transform="rotate(57.27) translate(0 -532.5) scale(1.42) translate(-12 -12)"><path d="M12 3 L20 12 L12 21 L4 12 Z"/></g>
+<g transform="rotate(65.45) translate(0 -532.5) scale(1.42) translate(-12 -12)"><path d="M4 6 L12 12 L4 18 M12 6 L20 12 L12 18"/></g>
+<g transform="rotate(73.64) translate(0 -532.5) scale(1.42) translate(-12 -12)"><path d="M12 3 V12 M4 21 L12 12 L20 21"/></g>
+<g transform="rotate(81.82) translate(0 -532.5) scale(1.42) translate(-12 -12)"><path d="M6 4 V20 M18 4 V20 M6 12 H18"/></g>
+<g transform="rotate(90.00) translate(0 -532.5) scale(1.42) translate(-12 -12)"><path d="M12 20 V8 M6 13 L12 4 L18 13"/></g>
+<g transform="rotate(98.18) translate(0 -532.5) scale(1.42) translate(-12 -12)"><path d="M5 4 L19 20 M5 20 L19 4 M12 4 V20"/></g>
+<g transform="rotate(106.36) translate(0 -532.5) scale(1.42) translate(-12 -12)"><path d="M7 4 H17 V20 H7 Z M7 12 H17"/></g>
+<g transform="rotate(114.55) translate(0 -532.5) scale(1.42) translate(-12 -12)"><path d="M4 12 H20 M12 4 V20 M7 7 L17 17 M17 7 L7 17"/></g>
+<g transform="rotate(122.73) translate(0 -532.5) scale(1.42) translate(-12 -12)"><path d="M4 20 V4 M4 12 L14 4 M4 12 L14 20 M18 4 V20"/></g>
+<g transform="rotate(130.91) translate(0 -532.5) scale(1.42) translate(-12 -12)"><path d="M4 20 L12 4 L20 20 M8 14 H16"/></g>
+<g transform="rotate(139.09) translate(0 -532.5) scale(1.42) translate(-12 -12)"><path d="M5 4 V20 M5 4 L19 12 L5 20"/></g>
+<g transform="rotate(147.27) translate(0 -532.5) scale(1.42) translate(-12 -12)"><path d="M6 4 L18 20 M18 4 L6 20"/></g>
+<g transform="rotate(155.45) translate(0 -532.5) scale(1.42) translate(-12 -12)"><path d="M12 3 V21 M4 8 H20 M7 16 H17"/></g>
+<g transform="rotate(163.64) translate(0 -532.5) scale(1.42) translate(-12 -12)"><path d="M5 20 V9 L12 3 L19 9 V20"/></g>
+<g transform="rotate(171.82) translate(0 -532.5) scale(1.42) translate(-12 -12)"><path d="M5 5 H19 M5 12 H19 M5 19 H19"/></g>
+<g transform="rotate(180.00) translate(0 -532.5) scale(1.42) translate(-12 -12)"><path d="M12 4 V20 M6 9 L12 4 L18 9"/></g>
+<g transform="rotate(188.18) translate(0 -532.5) scale(1.42) translate(-12 -12)"><path d="M12 3 L20 12 L12 21 L4 12 Z"/></g>
+<g transform="rotate(196.36) translate(0 -532.5) scale(1.42) translate(-12 -12)"><path d="M4 6 L12 12 L4 18 M12 6 L20 12 L12 18"/></g>
+<g transform="rotate(204.55) translate(0 -532.5) scale(1.42) translate(-12 -12)"><path d="M12 3 V12 M4 21 L12 12 L20 21"/></g>
+<g transform="rotate(212.73) translate(0 -532.5) scale(1.42) translate(-12 -12)"><path d="M6 4 V20 M18 4 V20 M6 12 H18"/></g>
+<g transform="rotate(220.91) translate(0 -532.5) scale(1.42) translate(-12 -12)"><path d="M12 20 V8 M6 13 L12 4 L18 13"/></g>
+<g transform="rotate(229.09) translate(0 -532.5) scale(1.42) translate(-12 -12)"><path d="M5 4 L19 20 M5 20 L19 4 M12 4 V20"/></g>
+<g transform="rotate(237.27) translate(0 -532.5) scale(1.42) translate(-12 -12)"><path d="M7 4 H17 V20 H7 Z M7 12 H17"/></g>
+<g transform="rotate(245.45) translate(0 -532.5) scale(1.42) translate(-12 -12)"><path d="M4 12 H20 M12 4 V20 M7 7 L17 17 M17 7 L7 17"/></g>
+<g transform="rotate(253.64) translate(0 -532.5) scale(1.42) translate(-12 -12)"><path d="M4 20 V4 M4 12 L14 4 M4 12 L14 20 M18 4 V20"/></g>
+<g transform="rotate(261.82) translate(0 -532.5) scale(1.42) translate(-12 -12)"><path d="M4 20 L12 4 L20 20 M8 14 H16"/></g>
+<g transform="rotate(270.00) translate(0 -532.5) scale(1.42) translate(-12 -12)"><path d="M5 4 V20 M5 4 L19 12 L5 20"/></g>
+<g transform="rotate(278.18) translate(0 -532.5) scale(1.42) translate(-12 -12)"><path d="M6 4 L18 20 M18 4 L6 20"/></g>
+<g transform="rotate(286.36) translate(0 -532.5) scale(1.42) translate(-12 -12)"><path d="M12 3 V21 M4 8 H20 M7 16 H17"/></g>
+<g transform="rotate(294.55) translate(0 -532.5) scale(1.42) translate(-12 -12)"><path d="M5 20 V9 L12 3 L19 9 V20"/></g>
+<g transform="rotate(302.73) translate(0 -532.5) scale(1.42) translate(-12 -12)"><path d="M5 5 H19 M5 12 H19 M5 19 H19"/></g>
+<g transform="rotate(310.91) translate(0 -532.5) scale(1.42) translate(-12 -12)"><path d="M12 4 V20 M6 9 L12 4 L18 9"/></g>
+<g transform="rotate(319.09) translate(0 -532.5) scale(1.42) translate(-12 -12)"><path d="M12 3 L20 12 L12 21 L4 12 Z"/></g>
+<g transform="rotate(327.27) translate(0 -532.5) scale(1.42) translate(-12 -12)"><path d="M4 6 L12 12 L4 18 M12 6 L20 12 L12 18"/></g>
+<g transform="rotate(335.45) translate(0 -532.5) scale(1.42) translate(-12 -12)"><path d="M12 3 V12 M4 21 L12 12 L20 21"/></g>
+<g transform="rotate(343.64) translate(0 -532.5) scale(1.42) translate(-12 -12)"><path d="M6 4 V20 M18 4 V20 M6 12 H18"/></g>
+<g transform="rotate(351.82) translate(0 -532.5) scale(1.42) translate(-12 -12)"><path d="M12 20 V8 M6 13 L12 4 L18 13"/></g>
+</g>
+<g fill="none" stroke="#5ec9ff" stroke-width="1" opacity=".5">
+<circle r="430" stroke-dasharray="2 14"/>
+<circle r="300" stroke-dasharray="1 18"/>
+</g>
+</svg>

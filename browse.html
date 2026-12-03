@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>台词库 — QuestEcho</title>
+<meta name="description" content="QuestEcho 台词库：三万二千余条中文台词全量可查，按客户端、类型、语音版本分组筛选，普通话语音已覆盖 99% 以上。">
+<link rel="icon" href="assets/favicon.ico?v=20261119p">
+<link rel="apple-touch-icon" href="assets/logo-192.png?v=20261119p">
+<link rel="stylesheet" href="style.css?v=20261201c">
+<link rel="preload" as="image" href="assets/bg-academy-1280.webp?v=20261119p" fetchpriority="high">
+<link rel="preload" as="image" href="assets/logo.webp?v=20261119p" type="image/webp">
+<style>
+/* 试听按钮：与 .st 同一排，点击后变绿并显示停止 */
+.brow .play {
+  display: inline-flex; align-items: center; gap: 6px;
+  margin-left: auto;
+  padding: 5px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(122, 158, 255, .38);
+  background: rgba(122, 158, 255, .10);
+  color: #a8b6da;
+  font: inherit; font-size: 12px; font-weight: 600;
+  cursor: pointer;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.brow .play:hover { background: rgba(122, 158, 255, .20); color: #dbe6ff; }
+.brow .play .pi {
+  width: 0; height: 0;
+  border-left: 8px solid currentColor;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+}
+.brow .play.dl { margin-left: 8px; }
+.brow .play.dl:hover { background: rgba(122, 158, 255, .20); color: #dbe6ff; }
+.brow .play.on {
+  border-color: rgba(99, 201, 138, .55);
+  background: rgba(99, 201, 138, .18);
+  color: #8fe0ad;
+}
+.brow .play.on .pi {
+  width: 8px; height: 9px; border: 0;
+  background: currentColor;
+  border-left: 3px solid currentColor;
+  border-right: 3px solid currentColor;
+  box-sizing: border-box;
+}
+.brow .play.err { border-color: rgba(224, 96, 96, .5); background: rgba(224, 96, 96, .12); color: #f0a4a4; }
+/* 语音评价：一条语音一个胶囊（试听 + 该语音的赞/踩），一眼看出票投给谁 */
+.brow .vox {
+  display: inline-flex; align-items: center; gap: 2px;
+  padding: 2px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 158, 184, .30);
+  background: rgba(148, 158, 184, .07);
+}
+.brow .vox-first { margin-left: auto; }   /* 单语音：整组靠右，与旧版试听按钮位置一致 */
+.brow .voxline { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 6px; }
+.brow .vbtn {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 158, 184, .32);
+  background: rgba(148, 158, 184, .08);
+  color: #8b93a7;
+  font: inherit; font-size: 12px; font-weight: 600;
+  cursor: pointer;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.brow .vbtn .vl { font-size: 11.5px; opacity: .82; }
+.brow .vbtn .vn { font-variant-numeric: tabular-nums; }
+.brow .vbtn.mine .vl { opacity: 1; }
+.brow .vbtn:hover { background: rgba(148, 158, 184, .18); color: #c3cad9; }
+.brow .vbtn.up.mine { border-color: rgba(99, 201, 138, .55); background: rgba(99, 201, 138, .18); color: #8fe0ad; }
+.brow .vbtn.down.mine { border-color: rgba(224, 96, 96, .5); background: rgba(224, 96, 96, .14); color: #f0a4a4; }
+.brow .vbtn.err { border-color: rgba(224, 96, 96, .5); background: rgba(224, 96, 96, .12); color: #f0a4a4; }
+.brow .vbtn[disabled] { cursor: default; }
+/* 胶囊内的按钮去边框：边框由胶囊本身表达，避免一圈套一圈 */
+.brow .vox .play,
+.brow .vox .vbtn { margin-left: 0; border-color: transparent; background: transparent; }
+.brow .vox .play { padding: 4px 10px; }
+.brow .vox .vbtn { padding: 4px 9px; }
+.brow .vox .play:hover,
+.brow .vox .vbtn:hover { background: rgba(148, 158, 184, .16); }
+.brow .vox .play.on { border-color: transparent; background: rgba(99, 201, 138, .18); color: #8fe0ad; }
+.brow .vox .vbtn.up.mine { border-color: rgba(99, 201, 138, .45); background: rgba(99, 201, 138, .18); color: #8fe0ad; }
+.brow .vox .vbtn.down.mine { border-color: rgba(224, 96, 96, .40); background: rgba(224, 96, 96, .14); color: #f0a4a4; }
+/* 载入失败时的小重试按钮 */
+.browse .retry {
+  display: inline-flex; align-items: center;
+  margin-left: 8px; padding: 2px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(122, 158, 255, .38);
+  background: rgba(122, 158, 255, .10);
+  color: #a8b6da;
+  font: inherit; font-size: 12px; font-weight: 600;
+  cursor: pointer;
+}
+.browse .retry:hover { background: rgba(122, 158, 255, .20); color: #dbe6ff; }
+.browse .retry[disabled] { opacity: .5; cursor: default; }
+/* 书籍多页合并展示：每页带页码，逐页可播 */
+.brow .pgs { display: flex; flex-direction: column; gap: 15px; }
+.brow .pg { border-left: 2px solid rgba(122, 158, 255, .30); padding-left: 14px; }
+.brow .pgh { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.brow .pn { font-size: 12px; font-weight: 700; color: #9fb0d8; letter-spacing: .04em; }
+.brow .pg .play { margin-left: 0; padding: 4px 11px; font-size: 11px; }
+.brow .pt { font-size: 14px; color: #dbe3f6; white-space: pre-wrap; word-break: break-word; line-height: 1.75; }
+</style>
+<!-- 本页数据全部走本地静态语料 + /api 投稿后端，无需任何云 SDK -->
+<script src="config.js?v=20261203b"></script>
+<script src="header.js?v=20261119p"></script>
+<script src="era-dedupe.js?v=20261119p"></script>
+<script>if(!window.QE_DATA_BUILD)window.QE_DATA_BUILD = "20261203b";</script>
+<script src="app.20261201b.js?v=20261201c" defer></script>
+<link rel="manifest" href="manifest.json?v=20261119p">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QuestEcho">
+<meta property="og:title" content="台词库 — QuestEcho">
+<meta property="og:description" content="QuestEcho 台词库：三万二千余条中文台词全量可查，按客户端、类型、语音版本分组筛选，普通话语音已覆盖 99% 以上。">
+<meta property="og:url" content="https://questecho.pages.dev/browse.html">
+<meta property="og:image" content="https://questecho.pages.dev/assets/og-cover.jpg?v=20261119p">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="台词库 — QuestEcho">
+<meta name="twitter:description" content="QuestEcho 台词库：三万二千余条中文台词全量可查，按客户端、类型、语音版本分组筛选，普通话语音已覆盖 99% 以上。">
+<meta name="twitter:image" content="https://questecho.pages.dev/assets/og-cover.jpg?v=20261119p">
+<link rel="canonical" href="https://questecho.pages.dev/browse.html">
+<meta name="theme-color" content="#070a16">
+</head>
+<body data-qe-build="20261130b">
+<a class="skip" href="#main">跳到主内容</a>
+<script>renderHeader("browse")</script>
+<main id="main">
+
+<div class="wrap">
+  <div class="hero hero-compact">
+    <div>
+      <span class="eyebrow">全量台账</span>
+      <h1>台词库</h1>
+      <p class="lede">
+        每一条都对应语音包里真实存在的一段语音：接任务、交任务、问进度、NPC 闲聊、物品与游戏对象。
+        这些台词的<b>普通话语音已覆盖绝大部分</b>（实时比例见上方统计）；外语版走 GitHub 单卷包，方言版只做 60 年代内容。
+      </p>
+    </div>
+    <div class="medallion" style="opacity:.9">
+      <div class="glow"></div>
+      <div class="halo"></div>
+      <div class="halo h2"></div>
+      <picture>
+        <source srcset="assets/logo.webp?v=20261119p" type="image/webp">
+        <img src="assets/logo.png?v=20261119p" alt="QuestEcho 徽记：奥术符文圆盘" width="232" height="232">
+      </picture>
+    </div>
+  </div>
+</div>
+
+<div class="wrap"><div class="divider"><i></i></div></div>
+
+<div class="wrap">
+  <section class="ov-wrap">
+    <div class="stats" id="overview">
+      <div class="stat"><div class="n">—</div><div class="l">载入中</div></div>
+    </div>
+    <p class="fnote" style="max-width:760px">
+      台词按「文本 + 所属任务或 NPC」去重后计数，并按内容年代归入对应客户端。
+      没有中文文本的条目已经剔除——那些是暴雪废案或从未汉化的内容，本来也不需要配音。
+      《魔兽世界：无限》新增任务的中文正文正在按官方渠道逐条补录，已收录的可以在这里直接查到。
+    </p>
+  </section>
+</div>
+
+<div class="wrap">
+  <div class="browse">
+    <button class="filters-toggle" id="filtersToggle" type="button" aria-expanded="false" aria-controls="filters">
+      <span class="ft-l">筛选条件 <span class="ft-n" id="ftN"></span></span>
+      <span class="ft-arrow" aria-hidden="true">▾</span>
+    </button>
+    <aside class="filters" id="filters">
+      <p class="muted">载入中…</p>
+    </aside>
+
+    <div class="results">
+      <div class="rbar">
+        <span class="n" id="countN">—</span><span class="u" title="按当前筛选条件统计。默认只统计有普通话语音的条目，所以会比上方「台词条目」总数少一些（未配音的内容默认被语音版本筛掉）。">条台词（当前筛选）</span>
+        <input type="text" id="q" placeholder="搜索台词 / 任务 / NPC" aria-label="搜索台词、任务名、NPC 名或任务 ID" title="可搜台词原文、任务名、NPC 名或任务 ID">
+        <select id="sort" aria-label="排序方式" title="排序方式">
+          <option value="new">最新收录</option>
+          <option value="old">最早收录</option>
+          <option value="kind">按类型</option>
+          <option value="bad">差评最多</option>
+        </select>
+      </div>
+      <div class="chips" id="chips"></div>
+      <div id="list" aria-live="polite" aria-busy="false"><p class="muted">载入中…</p></div>
+      <div class="pager">
+        <button id="prev">上一页</button>
+        <span id="pageInfo" class="muted"></span>
+        <span class="pgin">第 <input type="number" id="pageJump" min="1" value="1"> 页</span>
+        <button id="goPage">跳转</button>
+        <button id="next">下一页</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+<script>renderFooter()</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var SIZE = 30;
+  var lastPages = 1;
+
+  // 手机端「筛选条件」抽屉：桌面按钮被 CSS 隐藏，这里绑事件不影响桌面。
+  (function () {
+    var btn = document.getElementById("filtersToggle");
+    var box = document.getElementById("filters");
+    if (!btn || !box) return;
+    btn.addEventListener("click", function () {
+      var open = box.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  })();
+  var state = { flavor: "", kind: "", voice: "", dialect: "mandarin", vote: "", contrib: "", q: "", sort: "new", page: 1 };
+  // 中文版台词库只播放普通话和方言；外语语音包不在中文版展示。
+  var CN_DIALECT_IDS = ["mandarin", "cantonese", "sichuan", "dongbei", "henan"];
+  function cnDialects() {
+    return (window.QE_DIALECTS || []).filter(function (d) { return CN_DIALECT_IDS.indexOf(d.id) >= 0; });
+  }
+  var cnt = { flavor: {}, kind: {}, dialect: {}, voice: {}, audio: {}, vote: {}, voteBy: {}, contrib: {}, totals: { all: 0, done: 0 }, exact: false };
+  var totals = { all: 0, done: 0 };
+  var VOTE_ITEMS = [
+    { id: "bad", name: "有差评" },
+    { id: "good", name: "有赞" },
+  ];
+  var CONTRIB_ITEMS = [
+    { id: "yes", name: "有贡献者" },
+    { id: "no", name: "无贡献者" },
+  ];
+
+  // 差评最多：把被人踩过的排在最前面，方便集中复查
+  var ORDER = { "new": "id.desc", "old": "id.asc", "kind": "kind.asc", "bad": "votes_down.desc,id.desc" };
+  var VOICE_ITEMS = [
+    { id: "done", name: "已配音" },
+    { id: "todo", name: "待配音" },
+  ];
+
+  function pct(a, b) { return b > 0 ? (a / b * 100).toFixed(2) : "0.00"; }
+
+  // ---- 各分组条数：让数据库自己 count，避免拉全表 ----
+  // 18 个计数一次并发发出；结果缓存几分钟，二次进入直接秒开。
+  // 缓存键携带构建号：每次发布（数据更新）自动失效，避免旧口径数字残留。
+  var CNT_KEY = "qe_counts_v4_" + (window.QE_DATA_BUILD || "0");
+  var CNT_TTL = 3 * 60 * 1000;
+
+  function applyCounts(snap) {
+    cnt.flavor = snap.flavor; cnt.kind = snap.kind; cnt.dialect = snap.dialect;
+    cnt.voice = snap.voice; cnt.audio = snap.audio; cnt.vote = snap.vote || {};
+    // voteBy 只有全量算过才有（stats.json 基线不含票数）；exact 标记决定侧栏
+    // 「语音评价」是按语音分别显示，还是先用合计顶着。
+    cnt.voteBy = snap.voteBy || {};
+    cnt.exact = !!snap.exact;
+    cnt.contrib = snap.contrib || {};
+    // 交叉表与 totals 必须一起带过来：qeVoiceScope 靠 dialectByFlavor 算「端 × 已配音」，
+    // 缺了它就回退读 cnt.totals.all，而这里原本只维护独立的 totals 变量（2026-11-09 载入失败根因）。
+    cnt.dialectByFlavor = snap.dialectByFlavor || null;
+    cnt.totals = snap.totals || cnt.totals;
+    totals.all = snap.totals.all; totals.done = snap.totals.done;
+  }
+  // 侧栏 + 概览即时渲染（计数已就绪即可画）
+  function renderCountsNow() {
+    renderOverview();
+    renderFilters();
+    renderChips();
+  }
+
+  async function fetchCounts() {
+    // 极速路径：先按 stats.json（1KB）秒出侧栏与概览，不让 3.8MB 全文挡住界面；
+    // 随后拉全文校正为精确计数（含投票回填），覆盖首次的近似。
+    try {
+      var fast = await qeCountsLight();
+      applyCounts(fast);
+      renderCountsNow();
+    } catch (e) { /* 极速路径失败就等全文 */ }
+    var cntSnap = await qeComputeCounts();
+    return cntSnap;
+  }
+
+  async function loadCounts() {
+    var hit = qeCacheRead(CNT_KEY, CNT_TTL);
+    if (hit) {
+      applyCounts(hit);
+      renderCountsNow();   // 命中缓存也立即出界面
+      // 缓存还新就先用旧值，后台静默刷新给下次进入用。
+      fetchCounts().then(function (s) { qeCacheWrite(CNT_KEY, s); }).catch(function () {});
+      return;
+    }
+    var s = await fetchCounts();   // 内部已 renderCountsNow() 一次（极速路径）
+    applyCounts(s);   // 未命中缓存：现算现用（缺这行会导致首次访客所有计数为 0）
+    qeCacheWrite(CNT_KEY, s);
+  }
+
+  // 投完票之后：数据集里那一行的赞/踩已更新，重算一次分组条数并重渲染，
+  // 让「语音评价」的数字即时跟上（否则要等下次进入页面才刷新）。
+  function refreshVoteCounts() {
+    qeComputeCounts().then(function (s) {
+      applyCounts(s);
+      qeCacheWrite(CNT_KEY, s);
+      renderFilters();
+    }).catch(function () {});
+  }
+
+  function renderOverview() {
+    var questN = 0;
+    window.QE_KINDS.forEach(function (k) {
+      if (k.id.indexOf("quest") === 0) questN += cnt.kind[k.id] || 0;
+    });
+    var gossipN = cnt.kind["gossip"] || 0;
+    var regionN = cnt.kind["region"] || 0;
+    var bossN = cnt.kind["boss"] || 0;
+    // 覆盖率与首页同口径：分母只算还在配音计划里的端（60 年代 + 无限服），
+    // TBC / WLK 已冻结不转语音，算进去会把比例抬高。
+    // 60 年代玩家投稿台词按 2026-11-09 的既定计划同样不转语音（首页也是这么说明的），
+    // 留在分母里会把覆盖率压到 96% 上下 —— 这里按「扣掉这批之后」显示实际覆盖率。
+    var sc = qeVoiceScope(cnt);
+    var skipN = (sc.todoByFlavor && sc.todoByFlavor.era) || 0;
+    var realTotal = Math.max(0, sc.total - skipN);
+    var covTip = skipN > 0
+      ? "分母已扣除 " + skipN + " 条按计划不转语音的 60 年代玩家投稿台词"
+      : "";
+    document.getElementById("overview").innerHTML =
+      '<div class="stat"><div class="n">' + totals.all + '</div><div class="l">台词条目</div></div>' +
+      '<div class="stat"><div class="n">' + questN + '</div><div class="l">任务台词</div></div>' +
+      '<div class="stat"><div class="n">' + gossipN + '</div><div class="l">NPC 对话</div></div>' +
+      '<div class="stat"><div class="n">' + regionN + '</div><div class="l">地区台词</div></div>' +
+      '<div class="stat"><div class="n">' + bossN + '</div><div class="l">首领台词</div></div>' +
+      '<div class="stat"' + (covTip ? ' title="' + covTip + '"' : "") + '><div class="n">' + pct(sc.done, realTotal) + '%</div><div class="l">普通话语音覆盖</div></div>';
+  }
+
+  function highlightRows() {
+    renderFilters();
+  }
+
+  function renderFilters() {
+    function block(title, items, key, note) {
+      var h = '<div class="fgroup"><h5>' + title + "</h5>";
+      items.forEach(function (it) {
+        h += '<button class="fitem' + (state[key] === it.id ? " on" : "") + (it.n === 0 ? " zero" : "") +
+          '" data-key="' + key + '" data-id="' + esc(it.id) + '">' +
+          "<span>" + esc(it.name) + '</span><span class="c">' + it.n + "</span></button>";
+      });
+      if (note) h += '<p class="fnote">' + note + "</p>";
+      return h + "</div>";
+    }
+
+    var html = "";
+    html += block("类型", window.QE_KINDS.map(function (k) {
+      return { id: k.id, name: k.name, n: cnt.kind[k.id] || 0 };
+    }), "kind");
+    // 配音状态：数字跟着「语音版本」走（默认普通话）。写死普通话会出现
+    // 「侧栏 1311、点进去 0 条」——因为筛选同时要求"有普通话"和"没有普通话"。
+    // 「待配音」只数仍在配音计划里的端（60 年代 + 无限服）：TBC / WLK 已冻结不转语音，
+    // 留在里面会挂着永远不会动的残项。侧栏数字、列表谓词、首页覆盖率用同一口径。
+    var vDial = state.dialect || "mandarin";
+    var vDone = vDial === "mandarin" ? (totals.done || 0) : (cnt.dialect[vDial] || 0);
+    var vScope = qeVoiceScope(cnt, vDial);
+    html += block("配音状态", VOICE_ITEMS.map(function (k) {
+      var n = k.id === "done" ? vDone : Math.max(0, vScope.total - vScope.done);
+      return { id: k.id, name: k.name, n: n };
+    }), "voice", "数字跟着「语音版本」走，默认普通话。「待配音」只统计 60 年代与无限服，TBC / WLK 已冻结不转语音。");
+    html += block("贡献者", CONTRIB_ITEMS.map(function (k) {
+      return { id: k.id, name: k.name, n: cnt.contrib[k.id] || 0 };
+    }), "contrib", "有贡献者的条目来自玩家投稿；没写昵称的会显示为「无名」。无贡献者即官网原始语料。");
+    // 语音评价：每条语音单独计票，所以数字也随之跟着「语音版本」走
+    // （选粤语就只数粤语那条配音的票；选「全部」按任意语音有票算）。
+    // cnt.exact=false 时是全量还没算完的快速路径，此时只有合计，先拿它顶着。
+    var vcnt = (state.dialect && cnt.exact) ? (cnt.voteBy[state.dialect] || {}) : (cnt.vote || {});
+    html += block("语音评价", VOTE_ITEMS.map(function (k) {
+      return { id: k.id, name: k.name, n: vcnt[k.id] || 0 };
+    }), "vote", "每条语音单独赞/踩；数字跟着上面的「语音版本」走。");
+    // 语音版本：下拉选择（默认普通话），避免筛选栏过长
+    html += '<div class="fgroup"><h5>语音版本</h5><select id="dialectSel" class="fselect">';
+    cnDialects().forEach(function (d) {
+      var nm = d.name + (d.planned ? "（计划）" : "");
+      html += '<option value="' + esc(d.id) + '"' + (state.dialect === d.id ? " selected" : "") + '>' + esc(nm) + "</option>";
+    });
+    html += "</select></div>";
+    html += '</select><p class="fnote">方言版只做 60 年代内容（粤语、四川话、东北话已上线；河南话已有部分条目；韩语 500 条试点，其余方言制作中）。</p></div>';
+    html += block("客户端", window.QE_FLAVORS.map(function (k) {
+      return { id: k.id, name: k.name, n: cnt.flavor[k.id] || 0 };
+    }), "flavor");
+
+    document.getElementById("filters").innerHTML = html;
+    var btns = document.querySelectorAll("#filters .fitem");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener("click", function () {
+        var key = this.getAttribute("data-key");
+        var id = this.getAttribute("data-id");
+        state[key] = state[key] === id ? "" : id;
+        state.page = 1;
+        renderFilters();
+        renderChips();
+        loadList();
+        highlightRows();
+      });
+    }
+    // 语音版本下拉：默认普通话，选「全部语音版本」回到不过滤
+    var sel = document.getElementById("dialectSel");
+    if (sel) {
+      sel.addEventListener("change", function () {
+        state.dialect = sel.value;
+        state.page = 1;
+        renderFilters();
+        renderChips();
+        loadList();
+      });
+    }
+  }
+
+  function renderChips() {
+    var out = [];
+    function label(list, id) {
+      for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i].name;
+      return id;
+    }
+    if (state.kind) out.push(["kind", label(window.QE_KINDS, state.kind)]);
+    if (state.voice) out.push(["voice", state.voice === "done" ? "已配音" : "待配音"]);
+    // 普通话是默认口径（列表默认只列有普通话语音的），不算"用户加的条件"，
+    // 否则一进页面就写着「已选 1 项」，看着像自己点过什么。
+    if (state.dialect && state.dialect !== "mandarin") out.push(["dialect", label(window.QE_DIALECTS, state.dialect)]);
+    if (state.contrib) out.push(["contrib", state.contrib === "yes" ? "有贡献者" : "无贡献者"]);
+    if (state.vote) out.push(["vote", state.vote === "bad" ? "有差评" : "有赞"]);
+    if (state.flavor) out.push(["flavor", label(window.QE_FLAVORS, state.flavor)]);
+    if (state.q) out.push(["q", "搜索：" + state.q]);
+    var box = document.getElementById("chips");
+    var ftn = document.getElementById("ftN");
+    if (ftn) ftn.textContent = out.length ? ("已选 " + out.length + " 项") : "";
+    if (!out.length) { box.innerHTML = ""; return; }
+    box.innerHTML = out.map(function (p) {
+      return '<span class="chip" data-key="' + p[0] + '">' + esc(p[1]) + " <b>×</b></span>";
+    }).join("") + '<button type="button" class="chip-reset" data-key="all">重置筛选</button>';
+    var chips = box.querySelectorAll(".chip, .chip-reset");
+    for (var i = 0; i < chips.length; i++) {
+      chips[i].addEventListener("click", function () {
+        var key = this.getAttribute("data-key");
+        if (key === "all") {
+          state.kind = state.voice = state.vote = state.contrib = state.flavor = state.q = "";
+          state.dialect = "mandarin";
+          document.getElementById("q").value = "";
+        } else if (key === "q") {
+          state.q = "";
+          document.getElementById("q").value = "";
+        } else {
+          state[key] = "";
+        }
+        state.page = 1;
+        renderFilters();
+        renderChips();
+        loadList();
+        highlightRows();
+      });
+    }
+  }
+
+  // 投稿日期：让有贡献者的条目能看出「提交了多久还没配音」。
+  // created_at 由 _mapSubmission 归一成 epoch ms（官方语料没有这个字段，返回 0）。
+  function qeDay(ms) {
+    var d = new Date(ms);
+    var p = function (n) { return (n < 10 ? "0" : "") + n; };
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+  }
+  // 按自然日相差，不用毫秒除法：昨晚 23:59 提交、今早看应该是「已等 1 天」。
+  function qeWaitDays(ms) {
+    var a = new Date(ms), b = new Date();
+    var x = new Date(a.getFullYear(), a.getMonth(), a.getDate());
+    var y = new Date(b.getFullYear(), b.getMonth(), b.getDate());
+    var n = Math.round((y - x) / 86400000);
+    return n > 0 ? n : 0;
+  }
+
+  function itemHtml(r) {
+    var isQuest = r.kind && r.kind.indexOf("quest") === 0;
+    var isRegion = r.kind === "region";
+    var isBoss = r.kind === "boss";
+    var name = r.quest_title || r.npc_name || r.book_name || (isRegion ? r.name : "");
+    var head = '<span class="k' + (isQuest ? " quest" : "") + '">' + esc(kindName(r.kind)) + "</span>";
+    if (name) head += '<span class="nm">' + esc(name) + "</span>";
+    var ids = [];
+    if (r.quest_id) ids.push("任务 #" + esc(r.quest_id));
+    // 首领行不显示 NPC #：玩家认的是「哪座副本里的谁」，编号没意义还占位置
+    if (r.npc_id && !isBoss) ids.push("NPC #" + esc(r.npc_id));
+    if (isRegion && r.zone) ids.push(esc(r.zone));
+    if (isBoss) {
+      if (r.dungeon) ids.push(esc(r.dungeon));
+      if (r.zone) ids.push(esc(r.zone));
+    }
+    if (ids.length) head += '<span class="id">' + ids.join(" · ") + "</span>";
+
+    var done = !!(r.voiced && r.voiced.mandarin);
+    var isBookall = /bookall-/.test(r.audio_url || "");
+    var foot = '<span class="st ' + (done ? "done" : "todo") + '"><i class="d"></i>' +
+      (done ? "已配音" : "待配音") + "</span>";
+    if (done) foot += '<span class="st">普通话</span>';
+    if (r.flavor) foot += '<span class="st">' + esc(flavorName(r.flavor)) + "</span>";
+    // 贡献者：官方采集源显示"官方文本"，玩家昵称显示"贡献：xxx"（空/匿名不显示）
+    var who = (r.contributor || "").trim();
+    if (who) {
+      foot += /^官方/.test(who)
+        ? '<span class="st">官方文本</span>'
+        : '<span class="st by">贡献：' + esc(who) + "</span>";
+    }
+    // 投稿时间：有 created_at 才显示（官方语料没有）。仍未配音的补一句「已等 N 天」，
+    // 这样按「最早收录」排序就是一张积压表，不用自己算天数。
+    if (who && r.created_at) {
+      var waited = done ? 0 : qeWaitDays(r.created_at);
+      foot += '<span class="st date" title="玩家提交时间 ' + esc(qeDay(r.created_at)) + '">提交 ' +
+        esc(qeDay(r.created_at)) + (waited >= 1 ? " · 已等 " + waited + " 天" : "") + "</span>";
+    }
+    if (r.audio_url) {
+      // 每条语音一个「胶囊」：试听 + 该语音自己的赞/踩。
+      // 同一条台词可能同时有普通话、粤语、四川话三份配音，票必须分开记 ——
+      // 否则「粤语读错了」会被算进普通话的差评里，配音组没法归因。
+      var voices = [];
+      if (r.audio_url && r.audio_lang !== "en") voices.push({
+        id: "mandarin",
+        name: isBookall ? "整本" : "普通话",
+        src: qeAudioUrl(r.audio_url)
+      });
+      // 中文版台词库只给普通话和方言试听，不再输出英文按钮。
+      // 方言按钮：方言索引里有同名文件才出（与普通话同一音色，逐条克隆）
+      if (typeof _qeDialectIndexes !== "undefined" && _qeDialectIndexes) {
+        // 取 audio_url 去掉 audio/ 前缀的相对路径: 地区音是 maps/<id>/zone.ogg,
+        // 不能只取文件名(几十个 zone.ogg 会撞车)。
+        var drel = String(r.audio_url || "").replace(/^audio\//, "");
+        if (drel) {
+          cnDialects().forEach(function (d) {
+            var set = _qeDialectIndexes[d.id];
+            if (set && set.has(drel)) {
+              voices.push({
+                id: d.id,
+                name: d.name,
+                src: qeAudioUrl((d.audioBase || ("audio/dialect/" + d.id)) + "/" + drel)
+              });
+            }
+          });
+        }
+      }
+      // 多条语音时整组独占一行：卡片只有 ~580px 宽，挤在状态标签后面会折成
+      // 「普通话 四川话 / 粤语」这种半截换行，反而看不清有几条语音。
+      if (voices.length > 1) {
+        var vh = "";
+        for (var vi = 0; vi < voices.length; vi++) vh += voiceBox(r, voices[vi], false);
+        foot += '<span class="voxline">' + vh + "</span>";
+      } else {
+        foot += voiceBox(r, voices[0], true);
+      }
+    }
+
+    // 正文：
+    // - 已合并成一条整本语音的书：直接连续出全文。客户端翻页不重排、只播整本，
+    //   再逐页列页码/单页按钮会让人误以为"缺页"，所以页级一律不单列。
+    // - 其余多页（真正逐页独立的条目）按页码展示，逐页可播。
+    var body;
+    if (r.book_pages && r.book_pages.length) {
+      if (isBookall) {
+        var all = r.book_pages
+          .map(function (p) { return (p.t || "").replace(/^\s+|\s+$/g, ""); })
+          .filter(function (t) { return t; })
+          .join("\n\n");
+        body = '<div class="pt">' + esc(all) + "</div>";
+      } else {
+        var pgh = "";
+        for (var pi = 0; pi < r.book_pages.length; pi++) {
+          var pg = r.book_pages[pi];
+          var pgHead = '<span class="pn">第 ' + pg.n + " 页</span>";
+          if (pg.a) {
+            pgHead += '<button class="play" data-src="' + esc(qeAudioUrl(pg.a)) + '">' +
+              '<i class="pi"></i><span>本页</span></button>';
+          }
+          pgh += '<div class="pg"><div class="pgh">' + pgHead + "</div>" +
+            (pg.t ? '<div class="pt">' + esc(pg.t) + "</div>" : "") + "</div>";
+        }
+        body = '<div class="pgs">' + pgh + "</div>";
+      }
+    } else {
+      body = esc(r.text);
+    }
+
+    // 正文默认压到 2 行（整条 234px、一屏只放得下 1.9 条），点「展开全文」看全。
+    // 书籍分页那种 <div class="pgs"> 不折叠。
+    var isPgs = String(body).indexOf('<div class="pgs">') === 0;
+    var canClamp = !isPgs && String(r.text || "").length > 70;
+    return '<div class="brow"><div class="hd">' + head + '</div><div class="tx' + (canClamp ? " clamp" : "") + '">' +
+      body + '</div>' + (canClamp ? '<button type="button" class="tx-more">展开全文</button>' : "") +
+      '<div class="ft">' + foot + "</div></div>";
+  }
+
+  // 「展开全文 / 收起」：按钮紧跟 .tx，直接切 clamp 类。
+  function bindClamp(box) {
+    var more = box.querySelectorAll(".tx-more");
+    for (var i = 0; i < more.length; i++) {
+      more[i].addEventListener("click", function () {
+        var tx = this.previousElementSibling;
+        if (!tx) return;
+        var collapsed = tx.classList.toggle("clamp");
+        this.textContent = collapsed ? "展开全文" : "收起";
+      });
+    }
+  }
+
+  // ---- 语音评价 ----------------------------------------------------------
+  // 一个人对一条只记一票，记在本地（换浏览器/清缓存可以再投，不做强身份校验）。
+  var VOTE_KEY = "qe_voted_v1";
+  function voteMap() {
+    try { return JSON.parse(localStorage.getItem(VOTE_KEY) || "{}") || {}; }
+    catch (e) { return {}; }
+  }
+  function myVote(id) { return voteMap()[String(id)] || ""; }
+  function saveVote(id, dir) {
+    try {
+      var m = voteMap();
+      if (dir) m[String(id)] = dir; else delete m[String(id)];
+      localStorage.setItem(VOTE_KEY, JSON.stringify(m));
+    } catch (e) {}
+  }
+  // 一条语音 = 试听 + 该语音自己的赞/踩，包在一个胶囊里。
+  // 同一条台词可能有三份配音，票按 r.id + "@" + 语音 id 分开记。
+  function voiceBox(r, v, first) {
+    var key = r.id + "@" + v.id;
+    var mine = myVote(key);
+    var pair = (r.votesByDialect && r.votesByDialect[v.id]) || [0, 0];
+    return '<span class="vox' + (first ? " vox-first" : "") + '">' +
+      '<button class="play" data-src="' + esc(v.src) + '" title="试听' + esc(v.name) + '">' +
+      '<i class="pi"></i><span>' + esc(v.name) + "</span></button>" +
+      voteBtn(key, "up", "赞", pair[0] || 0, mine === "up", v.name) +
+      voteBtn(key, "down", "踩", pair[1] || 0, mine === "down", v.name) +
+      "</span>";
+  }
+  function voteBtn(id, dir, label, n, mine, voice) {
+    var cls = "vbtn " + dir + (mine ? " mine" : "");
+    var vn = voice ? "「" + voice + "」" : "";
+    var tip = vn + "配音" + (dir === "up" ? "没问题，点个赞" : "不对，点个踩");
+    return '<button class="' + cls + '" data-id="' + esc(id) + '" data-v="' + dir + '"' +
+      ' data-voice="' + esc(voice || "") + '"' +
+      ' aria-label="' + esc(vn + "配音" + (dir === "up" ? "点赞" : "点踩") + "，当前 " + n + " 票") + '"' +
+      (mine ? ' title="你已经给' + esc(vn) + '投过' + label + '了"' : ' title="' + esc(tip) + '"') +
+      '><span class="vl">' + label + '</span><span class="vn">' + n + "</span></button>";
+  }
+  function setBtn(btn, n, mine) {
+    btn.querySelector(".vn").textContent = String(n);
+    btn.classList.toggle("mine", !!mine);
+    btn.classList.remove("err");
+    var voice = btn.getAttribute("data-voice") || "";
+    var vn = voice ? "「" + voice + "」" : "";
+    btn.setAttribute("title", mine
+      ? "再点一次可以撤销你对" + vn + "的这一票"
+      : (btn.getAttribute("data-v") === "up" ? vn + "配音没问题，点个赞" : vn + "配音不对，点个踩"));
+  }
+  function bindVote(box) {
+    var bs = box.querySelectorAll(".vbtn");
+    for (var i = 0; i < bs.length; i++) {
+      bs[i].addEventListener("click", function () {
+        var self = this;
+        if (self.disabled) return;                       // 正在提交，忽略
+        var id = self.getAttribute("data-id");
+        var dir = self.getAttribute("data-v");           // "up" / "down"
+        var prev = myVote(id);                           // "" / "up" / "down"
+        var next = prev === dir ? "" : dir;              // 再点同一颗 = 撤票
+        var pair = self.parentNode.querySelectorAll(".vbtn");
+        var upBtn = null, dnBtn = null;
+        for (var k = 0; k < pair.length; k++) {
+          if (pair[k].getAttribute("data-v") === "up") upBtn = pair[k];
+          else dnBtn = pair[k];
+        }
+        var base = {};
+        // 注意取 .vn（数字）而不是第一个 span（那是「赞 / 踩」文字）。
+        // 这里原先写成 querySelector("span")，parseInt("赞") = NaN → 0，
+        // 于是每次投票都会把原本的票数显示成 0/1（点完刷新才恢复）。
+        base.up = parseInt(upBtn.querySelector(".vn").textContent, 10) || 0;
+        base.down = parseInt(dnBtn.querySelector(".vn").textContent, 10) || 0;
+        // 先把上一票减掉，再把这一票加上（本地乐观更新）
+        if (prev === "up") base.up -= 1;
+        if (prev === "down") base.down -= 1;
+        if (next === "up") base.up += 1;
+        if (next === "down") base.down += 1;
+        if (base.up < 0) base.up = 0;
+        if (base.down < 0) base.down = 0;
+
+        self.disabled = true;
+        setBtn(upBtn, base.up, next === "up");
+        setBtn(dnBtn, base.down, next === "down");
+
+        qeVote(id, prev, next).then(function (r) {
+          saveVote(id, next);                            // 刷新后仍记住我的票
+          self.disabled = false;
+          (next === "up" ? upBtn : dnBtn).disabled = false;
+          refreshVoteCounts();                           // 「语音评价」分组条数即时跟上
+          // 后端 5xx 时 qeVote 已本地记票并入队，按钮照常生效，只提示稍后同步。
+          if (r && r.offline) self.setAttribute("title", "已记录，联网后自动同步");
+        }).catch(function () {
+          // 失败回滚：恢复上一票的样子
+          if (prev === "up") base.up += 1;
+          if (prev === "down") base.down += 1;
+          if (next === "up") base.up -= 1;
+          if (next === "down") base.down -= 1;
+          setBtn(upBtn, base.up, prev === "up");
+          setBtn(dnBtn, base.down, prev === "down");
+          self.classList.add("err");
+          self.disabled = false;
+        });
+      });
+    }
+  }
+
+  // ---- 试听：一次只放一条，再点一次停止 ----
+  // 音频 URL 必须带 build 号：R2/Worker 对 .ogg 返回 Cache-Control: immutable(一年)，
+  // 浏览器连 ETag 都不验证。2026-10-29 重做 4641 语音后线上源已换新，玩家听到的
+  // 还是老文件，就是吃了这条缓存。URL 一变缓存键就变，换音频不用再清理浏览器缓存。
+  function qeAudioUrl(u) {
+    if (!u) return u;
+    // 与 app.js 的 audioUrl 同一口径：音频版本单独一个号，改数据不重下音频
+    // 普通话加 src=gh，强制绕开浏览器里旧的 R2 音频缓存；方言仍走 R2。
+    // 外语走 GitHub 单卷 zip，不加 src=gh；普通话仍加，强制绕开旧 R2 缓存。
+    var isLangPath = false;
+    (window.QE_DIALECTS || []).forEach(function (d) {
+      if (d.audioBase && u.indexOf(d.audioBase + "/") === 0) isLangPath = true;
+    });
+    if (!isLangPath && u.indexOf("audio/dialect/") !== 0 && u.indexOf("audio/") === 0) {
+      u += (u.indexOf("?") >= 0 ? "&" : "?") + "src=gh";
+    }
+    var v = window.QE_AUDIO_BUILD || window.QE_BUILD || "";
+    if (!v) return u;
+    return u + (u.indexOf("?") >= 0 ? "&" : "?") + "v=" + v;
+  }
+  var curAudio = null, curBtn = null;
+  function stopAudio() {
+    if (curAudio) { try { curAudio.pause(); } catch (e) {} curAudio = null; }
+    if (curBtn) { curBtn.classList.remove("on"); curBtn = null; }
+  }
+  function bindPlay(box) {
+    var bs = box.querySelectorAll(".play");
+    for (var i = 0; i < bs.length; i++) {
+      bs[i].addEventListener("click", function () {
+        var self = this;
+        if (curBtn === self && curAudio && !curAudio.paused) { stopAudio(); return; }
+        stopAudio();
+        var a = new Audio(self.getAttribute("data-src"));
+        curAudio = a; curBtn = self; self.classList.add("on");
+        a.addEventListener("ended", function () { self.classList.remove("on"); });
+        a.addEventListener("error", function () {
+          self.classList.remove("on"); self.classList.add("err");
+          self.querySelector("span").textContent = "语音加载失败";
+        });
+        a.play().catch(function () { self.classList.remove("on"); });
+      });
+    }
+  }
+
+  async function loadList() {
+    var box = document.getElementById("list");
+    try {
+      // 首屏优先：前三片分片一到就先画，剩下的分片后台继续拉（全量回来后自动重画一次）。
+      // 半份数据时不绑投票：行 id 按数组下标生成，全量映射后会变，避免把票投到别人头上。
+      var partial = !!(window.qePartialRows && !window.qeFullReady);
+      var res = partial ? qeQueryFrom(window.qePartialRows, state) : await qeQuery(state);
+      var total = res.total;
+      var rows = res.rows;
+      document.getElementById("countN").textContent = total;
+      if (total === 0) {
+        box.innerHTML = '<div class="empty">没有匹配的台词。换个筛选，或者到<a href="addons.html">安装器</a>里把你游戏里读到的台词交上来。</div>';
+        document.getElementById("pageInfo").textContent = "共 0 条";
+        document.getElementById("prev").disabled = true;
+        document.getElementById("next").disabled = true;
+        var pj0 = document.getElementById("pageJump");
+        if (pj0) { pj0.max = 1; pj0.value = 1; }
+        return;
+      }
+      stopAudio();
+      box.innerHTML = rows.map(itemHtml).join("");
+      bindPlay(box);
+      if (!partial) bindVote(box);
+      bindClamp(box);
+      var pages = Math.max(1, Math.ceil(total / SIZE));
+      lastPages = pages;
+      document.getElementById("pageInfo").textContent = "第 " + state.page + " / " + pages + " 页 · 共 " + total + " 条" +
+        (partial ? " · 其余台词载入中…" : "");
+      document.getElementById("prev").disabled = state.page <= 1;
+      document.getElementById("next").disabled = state.page >= pages;
+      var pj = document.getElementById("pageJump");
+      if (pj) { pj.max = pages; pj.value = state.page; }
+    } catch (e) {
+      box.innerHTML = '<div class="empty">载入失败：' + esc((e && e.message) || e) +
+        ' <button type="button" class="retry">重试</button></div>';
+      var rb = box.querySelector(".retry");
+      if (rb) rb.addEventListener("click", function () { rb.disabled = true; loadList(); });
+    }
+  }
+
+  document.getElementById("sort").addEventListener("change", function (e) {
+    state.sort = e.target.value; state.page = 1; loadList();
+  });
+  var timer = null;
+  document.getElementById("q").addEventListener("input", function (e) {
+    clearTimeout(timer);
+    var v = e.target.value.trim();
+    timer = setTimeout(function () { state.q = v; state.page = 1; renderChips(); loadList(); }, 320);
+  });
+  document.getElementById("prev").addEventListener("click", function () { if (state.page > 1) { state.page--; loadList(); } });
+  document.getElementById("next").addEventListener("click", function () { state.page++; loadList(); });
+
+  // 跳转到指定页：超出范围自动夹到 [1, 总页数]
+  function gotoPage() {
+    var pj = document.getElementById("pageJump");
+    if (!pj) return;
+    var n = parseInt(pj.value, 10);
+    if (isNaN(n) || n < 1) n = 1;
+    if (n > lastPages) n = lastPages;
+    if (n !== state.page) { state.page = n; loadList(); }
+    else { pj.value = n; }
+  }
+  document.getElementById("goPage").addEventListener("click", gotoPage);
+  document.getElementById("pageJump").addEventListener("keydown", function (e) { if (e.key === "Enter") gotoPage(); });
+  document.getElementById("pageJump").addEventListener("change", gotoPage);
+
+  // 筛选栏 + 概览：失败时就地给「重试」，不动列表本身
+  function bootCounts() {
+    return loadCounts().then(function () {
+      renderOverview();
+      renderFilters();
+      renderChips();
+    }).catch(function (e) {
+      var fb = document.getElementById("filters");
+      fb.innerHTML = '<p class="muted">载入失败：' + esc((e && e.message) || e) +
+        ' <button type="button" class="retry">重试</button></p>';
+      var rb = fb.querySelector(".retry");
+      if (rb) rb.addEventListener("click", function () { rb.disabled = true; bootCounts(); });
+    });
+  }
+
+  // 分片渐进加载的两个回调：先画半份，全量回来再重画。
+  window.qeOnPartial = function (rows) {
+    window.qePartialRows = rows;
+    if (!window.qeFullReady) loadList();
+  };
+  window.qeOnFull = function () {
+    window.qeFullReady = true;
+    loadList();
+  };
+
+  (async function init() {
+    // 列表是页面主体，不再等计数算完才发请求：两件事同时起步，
+    // 谁先回来谁先渲染，首屏不再被筛选栏的计数拖住。
+    // loadList / bootCounts 各自把失败呈现出来（带「重试」），这里不用再兜底。
+    await Promise.all([loadList(), bootCounts()]);
+  })();
+});
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
