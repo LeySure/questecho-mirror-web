@@ -1,8 +1,0 @@
-name = "questecho"
-compatibility_date = "2026-12-01"
-pages_build_output_dir = "."
-
-# Pages Functions 直出音频用：/audio/dialect/* → 这个 R2 桶
-[[r2_buckets]]
-binding = "AUDIO"
-bucket_name = "questecho-audio"
